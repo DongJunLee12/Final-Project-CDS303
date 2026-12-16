@@ -247,7 +247,7 @@ SHAP explains the predictions of our model. It does not show that neighborhood c
 - *Hosts.* A host can compare a listing with its own type instead of the citywide average. For example, a year-round listing with a 30-night minimum can be compared with the cluster 3 median price of $132, not with the overall median of $183.
 - *Guests.* A guest who wants a stay shorter than 30 nights is mostly choosing among cluster 1 listings, which are mainly private rooms (60.5%) with a median price of $301.
 
-##8. Limitations & Future Improvements
+## 8. Limitations & Future Improvements
 
 **Limited Neighborhood-Level Data**
 - Limitation: Only 195 neighborhood-level values were available. Listings within the same neighborhood share identical economic and housing inputs, making it difficult for the model to distinguish listing types within the same area.
