@@ -21,6 +21,7 @@ The question has two parts, and each part is answered by a different stage of th
 
 **Data.** We use `data/listings_merged.csv` from Project 2: 19,331 Airbnb listings in 195 Neighborhood Tabulation Areas (NTAs). Each row is one listing with a price, together with eight ACS 2020-2024 values of the NTA that contains it. The integration steps are in [Project2.md, section 2](Project2.md).
 
+
 **What changed after the Project 2 feedback.** The instructor gave two comments: transform the highly skewed variables before PCA and clustering, and use the Airbnb operation variables for clustering and the neighborhood variables for classification. We changed the analysis as follows.
 
 | | Project 2 | Project 3 |
@@ -53,7 +54,7 @@ The question has two parts, and each part is answered by a different stage of th
 
 **Clustering inputs.** The scores of the four retained principal components (19,331 rows, 4 columns). We cluster on the component scores and not on the six original variables because the two review variables are strongly correlated; in the original space review activity would be counted twice in every distance. The four components keep 90.6% of the variance.
 
-**Algorithm.** K-means (`KMeans`, `random_state=2000`, other settings at the scikit-learn defaults). The inputs are continuous, standardized and uncorrelated, so Euclidean distance is meaningful. K-means runs quickly on 19,331 listings, and each cluster can be summarized by a typical profile, which is what our audience needs. We did not compare it with hierarchical or density-based clustering (see section 8).
+**Algorithm.** K-means (`KMeans`, `random_state=2000`, other settings at the scikit-learn defaults). The inputs are continuous, standardized and uncorrelated, so Euclidean distance is meaningful. K-means runs quickly on 19,331 listings, and each cluster can be summarized by a typical profile, which is what our audience needs. We did not compare it with hierarchical or density-based clustering.
 
 **Number of clusters.** We compared k = 2 to 8.
 
@@ -132,7 +133,7 @@ Borough and room type were not clustering inputs, but they still differ by clust
 
 **Inputs.** The eight neighborhood variables: `poverty_pct`, `unemployment_pct`, `transit_commute_pct`, `median_hh_income`, `owner_occupied_pct`, `crowding_pct`, `rent_burden_pct`, `median_gross_rent`. No cluster label, identifier, or clustering input is used.
 
-**Model.** Random forest (`RandomForestClassifier`, 200 trees, `random_state=2000`). We chose it for four reasons: the inputs are in dollars and percentages and a tree model needs no scaling; it can capture non-linear relations and interactions between neighborhood variables; `shap.TreeExplainer` computes SHAP values for tree models directly; and it is one of the two models recommended for this project. We did not tune hyperparameters or compare it with an ANN (see section 8).
+**Model.** Random forest (`RandomForestClassifier`, 200 trees, `random_state=2000`). Our goal in this stage is not only to predict the cluster but to explain which neighborhood conditions are related to each listing type. We chose a random forest for three reasons: `shap.TreeExplainer` computes SHAP values for tree models directly, which is what the explanation stage needs; it can capture non-linear relations and interactions between neighborhood variables; and the inputs are in dollars and percentages, and a tree model needs no scaling. We did not tune hyperparameters or compare it with an ANN.
 
 **Training.** 70% training and 30% test (5,800 test listings), stratified by cluster so that the test set keeps the cluster shares, `random_state=2000`. No other preprocessing was applied to the inputs.
 
@@ -174,6 +175,7 @@ Two further points:
 - The two long-stay clusters look alike in price, minimum stay, borough and room type, but only the year-round one is identified from neighborhood variables. Splitting them (k = 4) made this visible.
 
 **Reference model.** A second random forest with the six listing variables as inputs reaches an accuracy of 0.974. This is expected, because the clusters were built from these variables. We report it only as an upper bound and do not interpret it as evidence that the clusters are meaningful.
+
 ## 6. SHAP analysis and interpretation
 
 SHAP values were computed with `shap.TreeExplainer` for the neighborhood model on the test set.
@@ -245,7 +247,7 @@ SHAP explains the predictions of our model. It does not show that neighborhood c
 - *Hosts.* A host can compare a listing with its own type instead of the citywide average. For example, a year-round listing with a 30-night minimum can be compared with the cluster 3 median price of $132, not with the overall median of $183.
 - *Guests.* A guest who wants a stay shorter than 30 nights is mostly choosing among cluster 1 listings, which are mainly private rooms (60.5%) with a median price of $301.
 
-## 7. Limitations & Future Improvements
+##8. Limitations & Future Improvements
 
 **Limited Neighborhood-Level Data**
 - Limitation: Only 195 neighborhood-level values were available. Listings within the same neighborhood share identical economic and housing inputs, making it difficult for the model to distinguish listing types within the same area.
