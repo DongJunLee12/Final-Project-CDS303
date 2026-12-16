@@ -1,4 +1,4 @@
-# Final Project 3: Clustering, Classification & Explainable AI
+# Final Project 3: Clustering, Classification & SHAP
 
 **Team:** DongHyeok Kim, DongJun Lee
 
@@ -126,7 +126,7 @@ Borough and room type were not clustering inputs, but they still differ by clust
 
 ## 5. Classification methodology and performance
 
-**Purpose.** Clustering answered the first part of the research question. To answer the second part, we test whether neighborhood conditions alone can identify the listing type.
+**Purpose** Clustering answered the first part of the research question. To answer the second part, we test whether neighborhood conditions alone can identify the listing type.
 
 **Target.** The four cluster labels from section 3.
 
@@ -136,7 +136,9 @@ Borough and room type were not clustering inputs, but they still differ by clust
 
 **Training.** 70% training and 30% test (5,800 test listings), stratified by cluster so that the test set keeps the cluster shares, `random_state=2000`. No other preprocessing was applied to the inputs.
 
-**Why we report recall, precision and F1 for each cluster.** Our question is which listing types neighborhood conditions can identify, so the result has to be read cluster by cluster. Overall accuracy is dominated by the largest cluster and hides differences between types. Recall answers "of the listings that truly belong to this type, how many does the model find?". Recall alone can be misleading, because a model that predicts one type very often will have high recall for it. Precision answers "when the model predicts this type, how often is it right?", and F1 combines the two.
+**Why recall, and why we added precision and F1.** In the presentation we reported recall for each cluster. We chose recall because our question is which listing types neighborhood conditions can identify, and recall answers this directly: "of the listings that truly belong to this type, how many does the model find?". Overall accuracy cannot show this, because it is dominated by the largest cluster and hides differences between types. Following the feedback on our presentation, we add precision and F1 in this report, because recall alone can be misleading: a model that predicts one type very often will have high recall for it. Precision answers "when the model predicts this type, how often is it right?", and F1 combines the two. The conclusion is the same as in the presentation.
+
+
 
 **Results (test set).**
 
@@ -160,13 +162,18 @@ Accuracy: 0.481. Always predicting the largest cluster would give 0.381.
 
 **Interpretation.**
 
-- The result differs strongly by type. F1 is about 0.60 for the year-round long-stay and commercial clusters, and 0.17 and 0.10 for the other two.
-- Recall overstates how well cluster 3 is identified. The model predicts cluster 3 for 3,524 of the 5,800 test listings (60.8%), although only 38.1% belong to it, so its precision is 0.49. Most errors for clusters 1 and 2 (733 and 903 listings) go to cluster 3. When neighborhood variables give no clear signal, the model falls back on the largest type.
+An interesting observation from our classification results is that the Random Forest model tends to predict listings as Cluster 3 (Year-round long-stay) more frequently than their actual distribution. Although Cluster 3 represents 38.1% of the dataset, the model predicted 60.8% of test listings as belonging to this cluster. This suggests that when neighborhood characteristics do not provide enough information to distinguish between listing types, the model frequently classifies them as year-round long-stay listings.
+
+Furthermore, our model achieved 48.1% accuracy, compared with 38.1% accuracy from a baseline model that always predicts the largest cluster. Although this is an improvement, the relatively low performance for Clusters 1 and 2 indicates that neighborhood economic conditions alone cannot sufficiently explain every type of Airbnb listing behavior.
+
+These findings suggest that neighborhood characteristics are more useful for identifying certain listing types than others. In particular, commercial and year-round long-stay listings show stronger relationships with neighborhood conditions. Short-stay and occasional long-stay listings may depend more on factors that our data does not include, such as individual host decisions and property characteristics; we did not test this.
+
+Two further points:
+
 - The commercial cluster is the clearest case. It is not the largest cluster (19.7%), yet the model finds 75.5% of its listings.
 - The two long-stay clusters look alike in price, minimum stay, borough and room type, but only the year-round one is identified from neighborhood variables. Splitting them (k = 4) made this visible.
 
 **Reference model.** A second random forest with the six listing variables as inputs reaches an accuracy of 0.974. This is expected, because the clusters were built from these variables. We report it only as an upper bound and do not interpret it as evidence that the clusters are meaningful.
-
 ## 6. SHAP analysis and interpretation
 
 SHAP values were computed with `shap.TreeExplainer` for the neighborhood model on the test set.
