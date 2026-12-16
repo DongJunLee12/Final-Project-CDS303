@@ -245,3 +245,20 @@ SHAP explains the predictions of our model. It does not show that neighborhood c
 - *Hosts.* A host can compare a listing with its own type instead of the citywide average. For example, a year-round listing with a 30-night minimum can be compared with the cluster 3 median price of $132, not with the overall median of $183.
 - *Guests.* A guest who wants a stay shorter than 30 nights is mostly choosing among cluster 1 listings, which are mainly private rooms (60.5%) with a median price of $301.
 
+## 7. Limitations & Future Improvements
+
+**Limited Neighborhood-Level Data**
+- Limitation: Only 195 neighborhood-level values were available. Listings within the same neighborhood share identical economic and housing inputs, making it difficult for the model to distinguish listing types within the same area.
+- Future improvement: Incorporate more detailed geographic data, such as census tract or block-level information, to capture differences between listings in the same neighborhood.
+
+**Different Data Collection Periods**
+- Limitation: Airbnb listings are from September 2026, while neighborhood economic estimates cover 2020–2024.
+- Future improvement: Use neighborhood statistics from more recent periods and combine multiple years of Airbnb data to examine how listing behavior changes alongside neighborhood conditions.
+- 
+**Association Does Not Mean Causation**
+- Limitation: SHAP explains which variables influence the model's predictions, but it cannot establish that neighborhood conditions cause certain Airbnb listing types to appear.
+- Future improvement: Include longitudinal data and additional statistical analysis to investigate how changes in neighborhood rent, income, and unemployment relate to changes in Airbnb listing patterns over time.
+
+**Missing Listing Prices**
+- Limitation: Approximately 35% of the original listings were excluded because they did not have price information. Therefore, our findings only represent listings with available prices.
+- Future improvement: Investigate why prices are missing and consider carefully validated imputation methods or sensitivity analyses to determine whether including these listings changes the clustering results.
