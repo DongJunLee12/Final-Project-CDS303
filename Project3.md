@@ -234,7 +234,7 @@ SHAP explains the predictions of our model. It does not show that neighborhood c
 
 **Practical implications.**
 
-- *Tenant advocacy offices.* The commercial type can be located from neighborhood data: 89.2% of these listings are in Manhattan, in neighborhoods with high rent and high income. An office could count cluster 4 listings per NTA from our labeled data and compare the count with `rent_burden_pct` to decide where to look first. Our results suggest that commercial listings concentrate in expensive neighborhoods and not in neighborhoods with high unemployment, so this comparison should be made directly before assuming that the two overlap.
+- *Tenant advocacy office* The commercial type can be located from neighborhood data: 89.2% of these listings are in Manhattan, in neighborhoods with high rent and high income. An office could count cluster 4 listings per NTA from our labeled data and compare the count with `rent_burden_pct` to decide where to look first. Our results suggest that commercial listings concentrate in expensive neighborhoods and not in neighborhoods with high unemployment, so this comparison should be made directly before assuming that the two overlap.
 - *Hosts.* A host can compare a listing with its own type instead of the citywide average. For example, a year-round listing with a 30-night minimum can be compared with the cluster 3 median price of $132, not with the overall median of $183.
 - *Guests.* A guest who wants a stay shorter than 30 nights is mostly choosing among cluster 1 listings, which are mainly private rooms (60.5%) with a median price of $301.
 
