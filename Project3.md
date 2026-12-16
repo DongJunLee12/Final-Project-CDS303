@@ -254,7 +254,7 @@ SHAP explains the predictions of our model. It does not show that neighborhood c
 **Different Data Collection Periods**
 - Limitation: Airbnb listings are from September 2026, while neighborhood economic estimates cover 2020–2024.
 - Future improvement: Use neighborhood statistics from more recent periods and combine multiple years of Airbnb data to examine how listing behavior changes alongside neighborhood conditions.
-- 
+
 **Association Does Not Mean Causation**
 - Limitation: SHAP explains which variables influence the model's predictions, but it cannot establish that neighborhood conditions cause certain Airbnb listing types to appear.
 - Future improvement: Include longitudinal data and additional statistical analysis to investigate how changes in neighborhood rent, income, and unemployment relate to changes in Airbnb listing patterns over time.
